@@ -1,6 +1,8 @@
 import { parseArgs } from "./utils/argParser.js";
 import { getCurrentDir } from "./utils/pathResolver.js";
 import { up, cd, ls } from "./navigation.js";
+import { csvToJson } from "./commands/csvToJson.js";
+import { jsonToCsv } from "./commands/jsonToCsv.js";
 
 export const handleCommand = async (input) => {
   const trimmedInput = input.trim();
@@ -19,6 +21,12 @@ export const handleCommand = async (input) => {
         break;
       case "ls":
         await ls();
+        break;
+      case "csv-to-json":
+        await csvToJson(args.input, args.output);
+        break;
+      case "json-to-csv":
+        await jsonToCsv(args.input, args.output);
         break;
       default:
         console.log("Invalid input");
