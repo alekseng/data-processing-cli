@@ -4,6 +4,8 @@ import { up, cd, ls } from "./navigation.js";
 import { csvToJson } from "./commands/csvToJson.js";
 import { jsonToCsv } from "./commands/jsonToCsv.js";
 import { count } from "./commands/count.js";
+import { calculateHash } from "./commands/hash.js";
+import { compareHash } from "./commands/hashCompare.js";
 
 export const handleCommand = async (input) => {
   const trimmedInput = input.trim();
@@ -31,6 +33,16 @@ export const handleCommand = async (input) => {
         break;
       case "count":
         await count(args.input);
+        break;
+      case "hash": {
+        const algorithm =
+          typeof args.algorithm === "string" ? args.algorithm : "sha256";
+        const save = args.save === true;
+        await calculateHash(args.input, algorithm, save);
+        break;
+      }
+      case "hash-compare":
+        await compareHash(args.input, args.hash, args.algorithm);
         break;
       default:
         console.log("Invalid input");
