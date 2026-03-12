@@ -3,6 +3,7 @@ import { getCurrentDir } from "./utils/pathResolver.js";
 import { up, cd, ls } from "./navigation.js";
 import { csvToJson } from "./commands/csvToJson.js";
 import { jsonToCsv } from "./commands/jsonToCsv.js";
+import { count } from "./commands/count.js";
 
 export const handleCommand = async (input) => {
   const trimmedInput = input.trim();
@@ -27,6 +28,9 @@ export const handleCommand = async (input) => {
         break;
       case "json-to-csv":
         await jsonToCsv(args.input, args.output);
+        break;
+      case "count":
+        await count(args.input);
         break;
       default:
         console.log("Invalid input");
