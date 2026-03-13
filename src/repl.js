@@ -6,6 +6,8 @@ import { jsonToCsv } from "./commands/jsonToCsv.js";
 import { count } from "./commands/count.js";
 import { calculateHash } from "./commands/hash.js";
 import { compareHash } from "./commands/hashCompare.js";
+import { encrypt } from "./commands/encrypt.js";
+import { decrypt } from "./commands/decrypt.js";
 
 export const handleCommand = async (input) => {
   const trimmedInput = input.trim();
@@ -43,6 +45,12 @@ export const handleCommand = async (input) => {
       }
       case "hash-compare":
         await compareHash(args.input, args.hash, args.algorithm);
+        break;
+      case "encrypt":
+        await encrypt(args.input, args.output, args.password);
+        break;
+      case "decrypt":
+        await decrypt(args.input, args.output, args.password);
         break;
       default:
         console.log("Invalid input");
