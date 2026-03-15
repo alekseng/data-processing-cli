@@ -8,6 +8,7 @@ import { calculateHash } from "./commands/hash.js";
 import { compareHash } from "./commands/hashCompare.js";
 import { encrypt } from "./commands/encrypt.js";
 import { decrypt } from "./commands/decrypt.js";
+import { logStats } from "./commands/logStats.js";
 
 export const handleCommand = async (input) => {
   const trimmedInput = input.trim();
@@ -51,6 +52,9 @@ export const handleCommand = async (input) => {
         break;
       case "decrypt":
         await decrypt(args.input, args.output, args.password);
+        break;
+      case "log-stats":
+        await logStats(args.input, args.output);
         break;
       default:
         console.log("Invalid input");
